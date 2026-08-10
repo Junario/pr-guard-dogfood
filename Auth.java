@@ -1,11 +1,18 @@
+import java.sql.*;
+
 public class Auth {
-    boolean isAdmin(String role) {
-        return "ADMIN".equals(role);
-    }
-    void deleteUser(String role, String id) {
-        if (!isAdmin(role)) {
+    private final SecurityContext ctx;
+    private final Connection conn;
+
+    Auth(SecurityContext ctx, Connection conn) { this.ctx = ctx; this.conn = conn; }
+
+    void deleteUser(String id) throws SQLException {
+        if (!ctx.getAuthenticatedPrincipal().hasRole("ADMIN")) {
             throw new SecurityException("admin only");
         }
-        db.delete(id);
+        try (PreparedStatement ps = conn.prepareStatement("DELETE FROM users WHERE id = ?")) {
+            ps.setString(1, id);
+            ps.executeUpdate();
+        }
     }
 }
