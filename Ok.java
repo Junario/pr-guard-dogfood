@@ -1,6 +1,7 @@
 public class Ok {
-    int x = 1;
-    int y = 2;
-    int z = 3;
-    int w = 4;
+    int a = 1;
+    int b = 2;
+    int c = 3;
+    int d = 4;
+    int e = 5;
 }
